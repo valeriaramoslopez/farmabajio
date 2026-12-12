@@ -1,0 +1,16 @@
+services:
+  mongo1:
+    image: mongo:7
+    container_name: mongo1
+    command: ["mongod","--replSet","rs0","--bind_ip_all"]
+    ports: ["27021:27017"]
+  mongo2:
+    image: mongo:7
+    container_name: mongo2
+    command: ["mongod","--replSet","rs0","--bind_ip_all"]
+    ports: ["27022:27017"]
+  mongo3:
+    image: mongo:7
+    container_name: mongo3
+    command: ["mongod","--replSet","rs0","--bind_ip_all"]
+    ports: ["27023:27017"]
