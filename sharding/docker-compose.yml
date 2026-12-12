@@ -1,0 +1,19 @@
+services:
+  configsvr:
+    image: mongo:7
+    container_name: configsvr
+    command: ["mongod","--configsvr","--replSet","cfgrs","--bind_ip_all"]
+  shard1:
+    image: mongo:7
+    container_name: shard1
+    command: ["mongod","--shardsvr","--replSet","shard1rs","--bind_ip_all"]
+  shard2:
+    image: mongo:7
+    container_name: shard2
+    command: ["mongod","--shardsvr","--replSet","shard2rs","--bind_ip_all"]
+  mongos:
+    image: mongo:7
+    container_name: mongos
+    command: ["mongos","--configdb","cfgrs/configsvr:27019","--bind_ip_all"]
+    ports: ["27017:27017"]
+    depends_on: [configsvr, shard1, shard2]
